@@ -1,0 +1,126 @@
+# RQ1 – Baseline retrieval experiments on ViHealthQA
+# All paths are relative to the repository root.
+
+seed: 42
+
+data:
+  raw_dir: data/raw
+  # canonical split name -> raw file name (the raw dev split is stored as val.csv)
+  splits:
+    train: train.csv
+    dev: val.csv
+    test: test.csv
+  # canonical field -> raw column name
+  columns:
+    id: id
+    question: question
+    answer: answer
+    link: link
+  # counts from the research plan; verified at load time
+  expected_counts:
+    train: 7009
+    dev: 993
+    test: 2013
+  interim_dir: data/interim
+  processed_dir: data/processed
+
+# Step 2 – repair of encoding artifacts (applied to questions and answers
+# before deduplication). See src/preprocessing/clean.py for the rule order.
+cleaning:
+  html_unescape: true                 # &gt; -> >, &lt= -> <=
+  char_map:
+    "\u00D0": "\u0110"                # Ð (Icelandic ETH) misused for Đ
+    "\u01A3": "\u01B0"                # ƣ (LATIN SMALL LETTER OI, legacy font) -> ư
+    "\u00DF": "\u03B2"                # ß (German sharp s) misused for β in "ß-2 microglobulin"
+    "\u2044": "/"                     # ⁄ (fraction slash) -> / as in "1⁄3" -> "1/3"
+  remove_orphan_combining_marks: true
+  split_glued_sentences:
+    enabled: true
+    punctuation: ".?!:;"              # space inserted when an upper-case letter follows directly
+    exceptions:                       # regexes; punctuation inside a match is left untouched
+      - '\b(?:PGS|GS|TS|ThS|BS|TP|Tp)\.(?=\w)'                          # titles / city abbreviations: PGS.TS, TP.HCM
+      - '\b(?:H\.Pylori|E\.Coli|M\.Orcvax|V\.A|I\.V|I\.M|F\.O\.T)\b'    # medical names / abbreviations
+
+# Step 3 – personal-information scan (detection only, text is not modified).
+pii:
+  context_chars: 40
+  max_examples_per_type: 10
+  org_contact_window: 60              # chars before a phone number searched for the keywords below
+  org_contact_keywords: [hotline, tổng đài, liên hệ, số điện thoại, đường dây nóng, bộ y tế,
+                         vinmec, vnvc, bệnh viện, phòng khám, đặt lịch, đặt hẹn]
+  name_stoplist:                      # surname-like phrases that are not person names (verified manually)
+    - Vương Quốc Anh                  # United Kingdom
+    - Hồ Chí Minh                     # city name
+    - Tăng Phì Hoàn                   # drug name
+    - Kim Tiền Thảo                   # herbal drug name
+
+# Step 4 – near-duplicate report (nothing is merged or relabelled).
+near_duplicates:
+  n: 5                                # character n-grams of the lower-cased text
+  threshold: 0.9                      # Jaccard threshold for pair lists and query flags
+  report_thresholds: [0.8, 0.85, 0.9, 0.95, 0.99]
+  addressee_words: [anh, chị, bạn, em, cháu, cô, chú, ông, bà]   # collapsed for the addressee_only class
+  max_examples_per_class: 8
+
+# Step 6 – automatic validation of data/processed (scripts/validate_data.py).
+validation:
+  allowed_question_in_corpus:         # known data errors, flagged in query_metadata.jsonl
+    - "train:2328"                    # raw answer is a copy of the question (answer_equals_question)
+
+# Step 7 – fixed development subset for the development experiments (stage 2).
+dev_subset:
+  split: dev
+  size: 300
+  seed: 42                            # selection: smallest sha256("42:<query_id>") keys (src/preprocessing/subset.py)
+
+# ---------------------------------------------------------------------------
+# Shared evaluation framework (src/evaluation, scripts/evaluate_run.py)
+evaluation:
+  metrics: [hit@1, recall@5, recall@10, recall@100, mrr@10, ndcg@10]
+  recall_curve_k: [1, 3, 5, 10, 20, 50, 100, 200, 500, 1000]
+  latency_warmup_queries: 10          # first queries excluded from latency statistics
+  bootstrap_resamples: 10000          # 95% CI of each mean metric
+  permutation_resamples: 10000        # paired randomization test between methods (Holm-adjusted)
+  confidence_level: 0.95
+  seed: 42
+  sensitivity_equivalent_classes: [case_punct_only, addressee_only]   # --qrels equivalent
+
+# ---------------------------------------------------------------------------
+# Retrieval (shared by all baselines)
+retrieval:
+  depth: 1000                         # documents returned per query (= RRF candidate depth); capped at corpus size
+  smoke_queries: 20                   # stage 1: first N ids of the dev subset
+  output_dir: outputs/rq1
+  cache_dir: outputs/indexes
+
+# Baseline 1 – BM25 (scripts/run_bm25.py)
+bm25:
+  k1: 1.5
+  b: 0.75
+  method: lucene                      # lucene: idf = ln(1 + (N-n+0.5)/(n+0.5)); robertson (original) compared on dev
+  tokenizer: underthesea              # underthesea word segmentation | syllable (whitespace)
+  lowercase: true
+  drop_punctuation: true              # only tokens without any letter/digit; no stop-word removal
+
+# Baseline 2 – Dense retrieval (scripts/run_dense.py); pretrained, no fine-tuning
+dense:
+  model: intfloat/multilingual-e5-large
+  revision: null                      # null = resolve the current Hub commit at run time and record it in run_meta
+  max_seq_length: 512                 # tokens incl. special tokens; longer inputs are truncated (counted in run_meta)
+  query_prefix: "query: "
+  passage_prefix: "passage: "
+  normalize: true                     # L2-normalized embeddings -> inner product = cosine similarity
+  batch_size: 32                      # corpus encoding; queries are encoded one at a time (latency protocol)
+  dtype: float32
+  device: auto                        # cuda if available, else cpu
+  index: faiss                        # faiss IndexFlatIP (exact) | numpy (exact)
+  embedding_cache_dir: outputs/embeddings
+
+# Baseline 3 – Hybrid retrieval (scripts/run_hybrid.py)
+hybrid:
+  components: [bm25, dense_e5]        # run files of the same stage
+  rrf_k: 60
+  candidate_depth: 1000               # per component (or the corpus size if smaller)
+
+comparison:
+  methods: [bm25, dense_e5, hybrid_rrf]

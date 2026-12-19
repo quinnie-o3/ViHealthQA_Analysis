@@ -1,0 +1,14 @@
+# Preprocessing (steps 1-8)
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+pyyaml>=6.0
+pytest>=7.0
+psutil>=5.9            # hardware info recorded with latency measurements
+
+# Baseline 1 – BM25
+bm25s>=0.2
+underthesea>=6.8
+
+# Optional: independent cross-check of the metric implementation in tests/test_metrics.py
+# ranx>=0.3

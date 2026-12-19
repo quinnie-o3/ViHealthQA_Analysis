@@ -1,0 +1,33 @@
+# Original dataset repository
+/data/raw/
+
+# PII scan results (contain personal information found in the dataset)
+/data/interim/pii_findings.jsonl
+/data/interim/pii_report.json
+/data/interim/pii_report.md
+
+# Run outputs, indexes, embeddings
+/outputs/
+/rq1_outputs.zip
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# Model checkpoints
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+
+# Editor / OS
+.vscode/
+Thumbs.db
+desktop.ini

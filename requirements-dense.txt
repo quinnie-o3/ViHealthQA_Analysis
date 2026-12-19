@@ -1,0 +1,4 @@
+# Baseline 2 (dense retrieval) and 3 (hybrid) – install on a GPU machine (e.g. Google Colab).
+# PyTorch is pre-installed on Colab; elsewhere install the build that matches your CUDA version first.
+sentence-transformers>=3.0
+faiss-cpu>=1.8
