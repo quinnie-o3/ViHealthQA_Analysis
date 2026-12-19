@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "generated_at": "2026-12-18T14:01:22+00:00",
+    "raw_git_revision": "d90a62deedfc822a15de3f35535bb41474e4d3f4",
+    "raw_files": {
+      "train": {
+        "file": "train.csv",
+        "rows": 7009,
+        "sha256": "84da24ef324fcf5f88ded7dbda6443a3ff361e2b66f4f7cb4e777272127ea37e"
+      },
+      "dev": {
+        "file": "val.csv",
+        "rows": 993,
+        "sha256": "e120a4e949909d395dc43773f2cfe0f856c43fd5f8538710c0a4165780b87530"
+      },
+      "test": {
+        "file": "test.csv",
+        "rows": 2013,
+        "sha256": "6b415860d968e1004eb1435c8b2b3ad474cc0d22de74127a283f453eb488674b"
+      }
+    },
+    "expected_counts": {
+      "train": 7009,
+      "dev": 993,
+      "test": 2013
+    },
+    "cleaning_config": {
+      "html_unescape": true,
+      "char_map": {
+        "Ð": "Đ",
+        "ƣ": "ư",
+        "ß": "β",
+        "⁄": "/"
+      },
+      "remove_orphan_combining_marks": true,
+      "split_glued_sentences": {
+        "enabled": true,
+        "punctuation": ".?!:;",
+        "exceptions": [
+          "\\b(?:PGS|GS|TS|ThS|BS|TP|Tp)\\.(?=\\w)",
+          "\\b(?:H\\.Pylori|E\\.Coli|M\\.Orcvax|V\\.A|I\\.V|I\\.M|F\\.O\\.T)\\b"
+        ]
+      }
+    },
+    "python": "3.13.7",
+    "pandas": "3.0.2"
+  },
+  "raw_text_issues": {
+    "question": {
+      "not_nfc": 5,
+      "has_invisible_chars": 6,
+      "has_nbsp_or_special_space": 12,
+      "changed_by_normalization": 29
+    },
+    "answer": {
+      "not_nfc": 28,
+      "has_invisible_chars": 3,
+      "has_nbsp_or_special_space": 0,
+      "changed_by_normalization": 63
+    }
+  },
+  "rules": {
+    "html_unescape": {
+      "question": {
+        "occurrences": 0,
+        "rows": 0
+      },
+      "answer": {
+        "occurrences": 5,
+        "rows": 3
+      }
+    },
+    "char_map": {
+      "question": {
+        "occurrences": 5,
+        "rows": 4
+      },
+      "answer": {
+        "occurrences": 10,
+        "rows": 8
+      }
+    },
+    "orphan_combining_mark": {
+      "question": {
+        "occurrences": 1,
+        "rows": 1
+      },
+      "answer": {
+        "occurrences": 0,
+        "rows": 0
+      }
+    },
+    "glued_sentence_split": {
+      "question": {
+        "occurrences": 242,
+        "rows": 188
+      },
+      "answer": {
+        "occurrences": 4559,
+        "rows": 1731
+      }
+    },
+    "glued_sentence_skipped_exception": {
+      "question": {
+        "occurrences": 17,
+        "rows": 15
+      },
+      "answer": {
+        "occurrences": 4,
+        "rows": 3
+      }
+    }
+  },
+  "char_map_breakdown": {
+    "Ð -> Đ": 2,
+    "ß -> β": 4,
+    "ƣ -> ư": 1,
+    "⁄ -> /": 8
+  },
+  "skipped_exceptions": {
+    "PGS.TS": 5,
+    "TP.HCM": 4,
+    "H.Pylori": 2,
+    "V.A": 2,
+    "F.O.T": 2,
+    "I.V": 1,
+    "I.M": 1,
+    "Tp.HCM": 1,
+    "M.Orcvax": 1,
+    "TP.Cao": 1,
+    "E.Coli": 1
+  },
+  "rows_changed_beyond_strip": {
+    "question": 221,
+    "answer": 1785
+  },
+  "unique_texts": {
+    "question": {
+      "raw_stripped": 9990,
+      "cleaned": 9990
+    },
+    "answer": {
+      "raw_stripped": 9895,
+      "cleaned": 9893
+    }
+  },
+  "empty_after_cleaning": {
+    "question": 0,
+    "answer": 0
+  }
+}

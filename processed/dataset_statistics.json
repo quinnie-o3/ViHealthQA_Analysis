@@ -1,0 +1,390 @@
+{
+  "generated_at": "2026-12-18T14:01:57+00:00",
+  "counts": {
+    "queries": 10015,
+    "queries_by_split": {
+      "train": 7009,
+      "dev": 993,
+      "test": 2013
+    },
+    "expected_by_split": {
+      "train": 7009,
+      "dev": 993,
+      "test": 2013
+    },
+    "corpus_documents": 9893,
+    "qrels": 10015,
+    "relevant_documents_per_query": {
+      "1": 10015
+    },
+    "documents_by_origin_splits": {
+      "train": 6900,
+      "test": 1979,
+      "dev": 971,
+      "train+test": 23,
+      "train+dev": 14,
+      "dev+test": 4,
+      "train+dev+test": 2
+    },
+    "documents_shared_by_several_queries": 90,
+    "dev_subset": {
+      "size": 300,
+      "seed": 42,
+      "population": 993
+    }
+  },
+  "lengths": {
+    "questions": {
+      "train": {
+        "characters": {
+          "n": 7009,
+          "min": 17,
+          "mean": 103.8,
+          "max": 1525,
+          "p25": 50.0,
+          "p50": 63.0,
+          "p75": 98.0,
+          "p90": 232.0,
+          "p95": 329.0,
+          "p99": 532.0
+        },
+        "syllables": {
+          "n": 7009,
+          "min": 4,
+          "mean": 23.1,
+          "max": 333,
+          "p25": 12.0,
+          "p50": 14.0,
+          "p75": 21.0,
+          "p90": 51.0,
+          "p95": 73.0,
+          "p99": 120.0
+        }
+      },
+      "dev": {
+        "characters": {
+          "n": 993,
+          "min": 25,
+          "mean": 100.4,
+          "max": 973,
+          "p25": 51.0,
+          "p50": 63.0,
+          "p75": 92.0,
+          "p90": 227.6,
+          "p95": 305.0,
+          "p99": 490.2
+        },
+        "syllables": {
+          "n": 993,
+          "min": 6,
+          "mean": 22.3,
+          "max": 212,
+          "p25": 12.0,
+          "p50": 14.0,
+          "p75": 20.0,
+          "p90": 49.6,
+          "p95": 68.0,
+          "p99": 111.1
+        }
+      },
+      "test": {
+        "characters": {
+          "n": 2013,
+          "min": 24,
+          "mean": 106.0,
+          "max": 1239,
+          "p25": 50.0,
+          "p50": 63.0,
+          "p75": 98.0,
+          "p90": 243.8,
+          "p95": 337.4,
+          "p99": 590.9
+        },
+        "syllables": {
+          "n": 2013,
+          "min": 5,
+          "mean": 23.6,
+          "max": 259,
+          "p25": 12.0,
+          "p50": 14.0,
+          "p75": 21.0,
+          "p90": 53.0,
+          "p95": 76.0,
+          "p99": 131.4
+        }
+      }
+    },
+    "questions_dev_subset": {
+      "characters": {
+        "n": 300,
+        "min": 27,
+        "mean": 106.2,
+        "max": 831,
+        "p25": 53.0,
+        "p50": 64.0,
+        "p75": 98.0,
+        "p90": 241.3,
+        "p95": 330.2,
+        "p99": 526.2
+      },
+      "syllables": {
+        "n": 300,
+        "min": 6,
+        "mean": 23.5,
+        "max": 186,
+        "p25": 12.0,
+        "p50": 15.0,
+        "p75": 21.2,
+        "p90": 54.1,
+        "p95": 73.2,
+        "p99": 113.0
+      }
+    },
+    "corpus_documents": {
+      "characters": {
+        "n": 9893,
+        "min": 33,
+        "mean": 496.7,
+        "max": 7543,
+        "p25": 251.0,
+        "p50": 385.0,
+        "p75": 589.0,
+        "p90": 896.0,
+        "p95": 1190.0,
+        "p99": 2210.4
+      },
+      "syllables": {
+        "n": 9893,
+        "min": 7,
+        "mean": 110.3,
+        "max": 1641,
+        "p25": 56.0,
+        "p50": 86.0,
+        "p75": 131.0,
+        "p90": 198.0,
+        "p95": 263.4,
+        "p99": 483.2
+      }
+    },
+    "gold_answers_by_split": {
+      "train": {
+        "characters": {
+          "n": 7009,
+          "min": 33,
+          "mean": 491.7,
+          "max": 7146,
+          "p25": 251.0,
+          "p50": 385.0,
+          "p75": 583.0,
+          "p90": 887.0,
+          "p95": 1159.2,
+          "p99": 2187.8
+        },
+        "syllables": {
+          "n": 7009,
+          "min": 7,
+          "mean": 109.2,
+          "max": 1604,
+          "p25": 56.0,
+          "p50": 86.0,
+          "p75": 129.0,
+          "p90": 196.0,
+          "p95": 257.0,
+          "p99": 472.0
+        }
+      },
+      "dev": {
+        "characters": {
+          "n": 993,
+          "min": 40,
+          "mean": 490.8,
+          "max": 4493,
+          "p25": 251.0,
+          "p50": 377.0,
+          "p75": 586.0,
+          "p90": 925.4,
+          "p95": 1185.2,
+          "p99": 2121.0
+        },
+        "syllables": {
+          "n": 993,
+          "min": 9,
+          "mean": 108.9,
+          "max": 987,
+          "p25": 57.0,
+          "p50": 84.0,
+          "p75": 130.0,
+          "p90": 201.6,
+          "p95": 261.4,
+          "p99": 461.6
+        }
+      },
+      "test": {
+        "characters": {
+          "n": 2013,
+          "min": 48,
+          "mean": 511.6,
+          "max": 7543,
+          "p25": 251.0,
+          "p50": 389.0,
+          "p75": 604.0,
+          "p90": 904.6,
+          "p95": 1264.2,
+          "p99": 2318.6
+        },
+        "syllables": {
+          "n": 2013,
+          "min": 10,
+          "mean": 113.4,
+          "max": 1641,
+          "p25": 56.0,
+          "p50": 87.0,
+          "p75": 135.0,
+          "p90": 201.0,
+          "p95": 282.4,
+          "p99": 510.8
+        }
+      }
+    }
+  },
+  "long_documents": {
+    "> 256 syllables": 527,
+    "> 384 syllables": 189,
+    "> 512 syllables": 87,
+    "> 1024 syllables": 14
+  },
+  "question_answer_overlap": {
+    "definition": "share of distinct lower-cased question syllables that also occur in the gold answer",
+    "train": {
+      "n": 7009,
+      "min": 0,
+      "mean": 54.9,
+      "max": 100,
+      "p25": 37.0,
+      "p50": 55.0,
+      "p75": 73.0,
+      "p90": 86.0,
+      "p95": 93.0,
+      "p99": 100.0
+    },
+    "dev": {
+      "n": 993,
+      "min": 0,
+      "mean": 54.5,
+      "max": 100,
+      "p25": 36.0,
+      "p50": 54.0,
+      "p75": 73.0,
+      "p90": 88.0,
+      "p95": 94.0,
+      "p99": 100.0
+    },
+    "test": {
+      "n": 2013,
+      "min": 0,
+      "mean": 54.3,
+      "max": 100,
+      "p25": 38.0,
+      "p50": 54.0,
+      "p75": 71.0,
+      "p90": 85.0,
+      "p95": 92.0,
+      "p99": 100.0
+    }
+  },
+  "vocabulary_lowercased_syllables": {
+    "corpus": 7100,
+    "questions_train": 3310,
+    "questions_dev": 1701,
+    "questions_test": 2221
+  },
+  "source_sites_by_split": {
+    "train": {
+      "vinmec.com": 5053,
+      "vnexpress.net": 1956
+    },
+    "dev": {
+      "vinmec.com": 716,
+      "vnexpress.net": 277
+    },
+    "test": {
+      "vinmec.com": 1436,
+      "vnexpress.net": 577
+    }
+  },
+  "documented_data_properties": {
+    "question_in_other_splits": {
+      "train": 13,
+      "dev": 5,
+      "test": 10
+    },
+    "pair_in_other_splits": {
+      "train": 6,
+      "dev": 5,
+      "test": 3
+    },
+    "answer_in_other_splits": {
+      "train": 59,
+      "dev": 20,
+      "test": 29
+    },
+    "question_with_several_distinct_answers": {
+      "train": 15,
+      "dev": 0,
+      "test": 7
+    },
+    "gt_has_near_duplicate": {
+      "train": 246,
+      "dev": 33,
+      "test": 68
+    },
+    "gt_has_equivalent_variant": {
+      "train": 117,
+      "dev": 16,
+      "test": 35
+    },
+    "question_near_duplicate_in_other_splits": {
+      "train": 5,
+      "dev": 1,
+      "test": 4
+    },
+    "answer_contains_question": {
+      "train": 26,
+      "dev": 5,
+      "test": 8
+    },
+    "answer_equals_question": {
+      "train": 1,
+      "dev": 0,
+      "test": 0
+    },
+    "question_pii_other_than_age": {
+      "train": 22,
+      "dev": 6,
+      "test": 10
+    }
+  },
+  "preprocessing_summary": {
+    "cleaning_rules": {
+      "html_unescape": 5,
+      "char_map": 15,
+      "orphan_combining_mark": 1,
+      "glued_sentence_split": 4801,
+      "glued_sentence_skipped_exception": 21
+    },
+    "exact_duplicate_answers_merged": 122,
+    "near_duplicate_answer_pairs": {
+      "case_punct_only": 59,
+      "addressee_only": 49,
+      "other": 446
+    },
+    "pii_samples_by_category": {
+      "personal_identifier": 3,
+      "quasi_identifier": 1097,
+      "professional_name": 18,
+      "organization_contact": 12
+    },
+    "validation_passed": true,
+    "validation_checks": 22
+  }
+}

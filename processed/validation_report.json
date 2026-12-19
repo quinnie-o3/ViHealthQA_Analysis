@@ -1,0 +1,204 @@
+{
+  "meta": {
+    "generated_at": "2026-12-18T14:01:55+00:00",
+    "processed_dir": "data\\processed"
+  },
+  "passed": true,
+  "checks": [
+    {
+      "name": "files_exist",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "schema",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "unique_doc_ids",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "unique_query_ids",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "unique_original_ids",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "id_format",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "split_values",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "traceable_to_raw",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "no_empty_documents",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "no_empty_queries",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "texts_normalized",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "unique_document_texts",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "questions_not_indexed",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "one_qrel_per_query",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "qrels_reference_existing_ids",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "relevance_values",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "no_orphan_documents",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "metadata_consistent",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "doc_sources_consistent",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "split_counts",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "unchanged_since_build",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    },
+    {
+      "name": "dev_subset",
+      "status": "pass",
+      "detail": "",
+      "violations": 0,
+      "examples": []
+    }
+  ],
+  "info": {
+    "queries_by_split": {
+      "train": 7009,
+      "dev": 993,
+      "test": 2013
+    },
+    "documents": 9893,
+    "allowed_question_in_corpus": [
+      "train:2328"
+    ],
+    "questions_in_other_splits": {
+      "train": 13,
+      "dev": 5,
+      "test": 10
+    },
+    "pairs_in_other_splits": {
+      "train": 6,
+      "dev": 5,
+      "test": 3
+    },
+    "gt_has_near_duplicate": {
+      "train": 246,
+      "dev": 33,
+      "test": 68
+    },
+    "gt_has_equivalent_variant": {
+      "train": 117,
+      "dev": 16,
+      "test": 35
+    },
+    "answer_contains_question": {
+      "train": 26,
+      "dev": 5,
+      "test": 8
+    },
+    "question_with_pii_other_than_age": {
+      "train": 22,
+      "dev": 6,
+      "test": 10
+    }
+  }
+}

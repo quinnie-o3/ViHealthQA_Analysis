@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-18T14:01:51+00:00",
+  "inputs_sha256": {
+    "samples_dedup.jsonl": "6441537adef15fe26eebc1c8e8656185ed382baf642cd768b5cd948f5faf0e63",
+    "answers_unique.jsonl": "58196d1579c83d64019fb7341da230f9f1f740c7ac3cd5631509b0c1829d4298",
+    "pii_findings.jsonl": "0ce8b93dde2325aec08e5497ca7d9f6e4e980c2cf6afb1e20cfeb04e51012a7d",
+    "near_duplicate_query_flags.jsonl": "61cebc2ad3e660ebce30e26cb0ab50a2726e4ca35e7adc43bc79e30c275cabf6"
+  },
+  "counts": {
+    "corpus_documents": 9893,
+    "queries": 10015,
+    "queries_by_split": {
+      "train": 7009,
+      "dev": 993,
+      "test": 2013
+    },
+    "qrels": 10015,
+    "excluded_rows": 0
+  },
+  "outputs_sha256": {
+    "corpus.jsonl": "4c21b64f9e99b05357f308a250cf2223d5bc934d8ddbb7719dc062cd46caf089",
+    "queries.jsonl": "cb0241862858aa7470d8a554408fefda7fb17c3bfaeaa3007e7bc6b74b82f97b",
+    "qrels.jsonl": "b2dbcd6f88184f48cf7e3838aa943becc8ec847278eb3f67d2a0ca94bf7f1cbe",
+    "query_metadata.jsonl": "e8e9f92651eaecaf67473d750687981ecce19aea5c00e18603db353c631efd15",
+    "doc_sources.jsonl": "bd7856ce9f75d3ea0646b1e159215439992f568ed5f33569717fa2c4b12de9fb",
+    "excluded_rows.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

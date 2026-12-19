@@ -1,0 +1,363 @@
+{
+  "meta": {
+    "generated_at": "2026-12-18T14:01:25+00:00",
+    "input": "data\\interim\\samples_clean.jsonl",
+    "input_sha256": "5c94c8e251aded28ad7b427d95503cbbe78bdd7a46cc5ebcb773380f090c8ecf",
+    "duplicate_definition": "exact string match of cleaned text",
+    "python": "3.13.7",
+    "pandas": "3.0.2"
+  },
+  "counts": {
+    "train": 7009,
+    "dev": 993,
+    "test": 2013,
+    "total": 10015
+  },
+  "empty_after_cleaning": {
+    "question": 0,
+    "answer": 0
+  },
+  "answers": {
+    "rows": 10015,
+    "unique": 9893,
+    "redundant_rows": 122,
+    "duplicate_groups": 90,
+    "rows_in_duplicate_groups": 212,
+    "max_group_size": 7
+  },
+  "questions": {
+    "rows": 10015,
+    "unique": 9990,
+    "redundant_rows": 25,
+    "duplicate_groups": 25,
+    "rows_in_duplicate_groups": 50,
+    "max_group_size": 2
+  },
+  "pairs": {
+    "rows": 10015,
+    "unique": 10001,
+    "redundant_rows": 14,
+    "duplicate_groups": 14,
+    "rows_in_duplicate_groups": 28,
+    "max_group_size": 2
+  },
+  "within_split_redundant_rows": {
+    "train": {
+      "questions": 9,
+      "answers": 70,
+      "pairs": 5
+    },
+    "dev": {
+      "questions": 1,
+      "answers": 2,
+      "pairs": 1
+    },
+    "test": {
+      "questions": 1,
+      "answers": 5,
+      "pairs": 1
+    }
+  },
+  "cross_split_shared_unique_items": {
+    "train-dev": {
+      "questions": 4,
+      "answers": 16,
+      "pairs": 4
+    },
+    "train-test": {
+      "questions": 9,
+      "answers": 25,
+      "pairs": 2
+    },
+    "dev-test": {
+      "questions": 1,
+      "answers": 6,
+      "pairs": 1
+    }
+  },
+  "questions_with_multiple_distinct_answers": {
+    "n_questions": 11,
+    "n_rows": 22,
+    "groups": [
+      {
+        "question_group": "qg_00003",
+        "question": "Đặt lưu lượng khí hệ thống Jackson-Rees thấp hơn quy định khi sử dụng gây mê cho trẻ em sẽ gây hậu quả gì?",
+        "query_ids": [
+          "q_00003",
+          "q_04347"
+        ],
+        "original_ids": [
+          "train:3",
+          "train:4347"
+        ],
+        "doc_ids": [
+          "doc_00003",
+          "doc_04316"
+        ]
+      },
+      {
+        "question_group": "qg_00762",
+        "question": "Kết quả xét nghiệm máu cho biết điều gì?",
+        "query_ids": [
+          "q_00763",
+          "q_06381"
+        ],
+        "original_ids": [
+          "train:763",
+          "train:6381"
+        ],
+        "doc_ids": [
+          "doc_00762",
+          "doc_06325"
+        ]
+      },
+      {
+        "question_group": "qg_01299",
+        "question": "Phụ nữ đang nuôi con bằng sữa mẹ có được tiêm vaccine Covid-19 như AstraZeneca không? Một số thông tin cho rằng chỉ cần ngừng cho con bú 7 ngày thì vẫn được tiêm. Phụ nữ đang nuôi con bằng sữa mẹ khi tiêm vaccine có thể bảo vệ trẻ khỏi Covid-19 bằng cách chia sẻ các kháng thể thông qua sữa mẹ. Điều này có đúng không ạ?",
+        "query_ids": [
+          "q_01301",
+          "q_01926"
+        ],
+        "original_ids": [
+          "train:1301",
+          "train:1926"
+        ],
+        "doc_ids": [
+          "doc_01297",
+          "doc_01917"
+        ]
+      },
+      {
+        "question_group": "qg_03769",
+        "question": "Điều trị dứt điểm rối loạn giấc ngủ như thế nào?",
+        "query_ids": [
+          "q_03774",
+          "q_09018"
+        ],
+        "original_ids": [
+          "train:3774",
+          "test:1016"
+        ],
+        "doc_ids": [
+          "doc_03747",
+          "doc_08911"
+        ]
+      },
+      {
+        "question_group": "qg_04637",
+        "question": "Vaccine Covid-19 có triển khai tiêm dịch vụ không? Mình muốn đăng ký thì phải làm sao?",
+        "query_ids": [
+          "q_04643",
+          "q_09467"
+        ],
+        "original_ids": [
+          "train:4643",
+          "test:1465"
+        ],
+        "doc_ids": [
+          "doc_04605",
+          "doc_02293"
+        ]
+      },
+      {
+        "question_group": "qg_05029",
+        "question": "Nữ giới rối loạn tiền đình điều trị như thế nào?",
+        "query_ids": [
+          "q_05035",
+          "q_08185"
+        ],
+        "original_ids": [
+          "train:5035",
+          "test:183"
+        ],
+        "doc_ids": [
+          "doc_04995",
+          "doc_08092"
+        ]
+      },
+      {
+        "question_group": "qg_05460",
+        "question": "Em muốn tiêm mũi vaccine Covid-19 Pfizer hay mũi tiêm Moderna thì đăng ký tiêm ở đâu và mất bao nhiều tiền?",
+        "query_ids": [
+          "q_05467",
+          "q_05593"
+        ],
+        "original_ids": [
+          "train:5467",
+          "train:5593"
+        ],
+        "doc_ids": [
+          "doc_01500",
+          "doc_05547"
+        ]
+      },
+      {
+        "question_group": "qg_05483",
+        "question": "gia đình tôi muốn đăng ký tiêm vaccine Covid-19 thì làm sao?",
+        "query_ids": [
+          "q_05490",
+          "q_09004"
+        ],
+        "original_ids": [
+          "train:5490",
+          "test:1002"
+        ],
+        "doc_ids": [
+          "doc_05444",
+          "doc_02832"
+        ]
+      },
+      {
+        "question_group": "qg_05720",
+        "question": "Điều trị suy nhược thần kinh như thế nào?",
+        "query_ids": [
+          "q_05728",
+          "q_08890"
+        ],
+        "original_ids": [
+          "train:5728",
+          "test:888"
+        ],
+        "doc_ids": [
+          "doc_05680",
+          "doc_08786"
+        ]
+      },
+      {
+        "question_group": "qg_05839",
+        "question": "Xét nghiệm Pepsinogen như thế nào là nguy hiểm?",
+        "query_ids": [
+          "q_05847",
+          "q_09768"
+        ],
+        "original_ids": [
+          "train:5847",
+          "test:1766"
+        ],
+        "doc_ids": [
+          "doc_05797",
+          "doc_09648"
+        ]
+      },
+      {
+        "question_group": "qg_06955",
+        "question": "Tôi và gia đình muốn tiêm mũi vaccine Covid-19 Pfizer hoặc mũi tiêm Moderna thì có thể đăng ký tiêm ở đâu và mất bao nhiều tiền?",
+        "query_ids": [
+          "q_06964",
+          "q_08250"
+        ],
+        "original_ids": [
+          "train:6964",
+          "test:248"
+        ],
+        "doc_ids": [
+          "doc_06896",
+          "doc_01500"
+        ]
+      }
+    ]
+  },
+  "eval_query_overlap_with_train": {
+    "dev": {
+      "queries": 993,
+      "question_seen_in_train": 4,
+      "answer_seen_in_train": 16,
+      "pair_seen_in_train": 4
+    },
+    "test": {
+      "queries": 2013,
+      "question_seen_in_train": 9,
+      "answer_seen_in_train": 25,
+      "pair_seen_in_train": 2
+    }
+  },
+  "top_duplicated_answers": [
+    {
+      "doc_id": "doc_01500",
+      "n_occurrences": 7,
+      "splits": [
+        "train",
+        "test"
+      ],
+      "preview": "Hiện nay vaccine phòng Covid-19 của Pfizer và Modena của Mỹ chưa được nhập về Việt Nam và cũng chưa có cơ chế tiêm dịch vụ đối với những vắc xin này. "
+    },
+    {
+      "doc_id": "doc_00702",
+      "n_occurrences": 6,
+      "splits": [
+        "train"
+      ],
+      "preview": "Nếu các bệnh lý mãn tính đã ổn định trong vòng 3 tháng trước khi tiêm chủng (có nghĩa là bệnh không cần thay đổi điều trị đáng kể hoặc nhập viện vì bệ"
+    },
+    {
+      "doc_id": "doc_01265",
+      "n_occurrences": 5,
+      "splits": [
+        "train",
+        "dev",
+        "test"
+      ],
+      "preview": "Nếu các bệnh lý mãn tính đã ổn định trong vòng 3 tháng trước khi tiêm chủng (có nghĩa là bệnh không cần thay đổi điều trị đáng kể hoặc nhập viện vì bệ"
+    },
+    {
+      "doc_id": "doc_01657",
+      "n_occurrences": 5,
+      "splits": [
+        "train"
+      ],
+      "preview": "Hiện tại vaccine Covid-19 của AstraZeneca đang được tiêm cho các đối tượng ưu tiên theo hướng dẫn của Bộ Y Tế. Bạn hãy liên hệ với chính quyền địa phư"
+    },
+    {
+      "doc_id": "doc_01804",
+      "n_occurrences": 5,
+      "splits": [
+        "train",
+        "dev"
+      ],
+      "preview": "Theo thông tin từ Bộ Y tế, hơn 90. 000 liều vaccine Covid-19 Pfizer/BioNTech đã về đến sân bay Nội Bài vào sáng ngày 7/7/2021. Đây là lô vaccine đầu t"
+    },
+    {
+      "doc_id": "doc_02832",
+      "n_occurrences": 5,
+      "splits": [
+        "train",
+        "test"
+      ],
+      "preview": "Hiện tại, Chính phủ và Bộ Y tế vẫn đang triển khai tiêm cho các đối tượng được ưu tiên, vì vậy, nếu chị thuộc diện được tiêm theo chính sách có thể đă"
+    },
+    {
+      "doc_id": "doc_00251",
+      "n_occurrences": 4,
+      "splits": [
+        "train",
+        "test"
+      ],
+      "preview": "Về vấn đề cách thức đăng kí tiêm vaccine Covid-19, anh/chị cần liên hệ với các cơ sở y tế địa phương để được tư vấn và hướng dẫn cụ thể hơn."
+    },
+    {
+      "doc_id": "doc_08023",
+      "n_occurrences": 4,
+      "splits": [
+        "test"
+      ],
+      "preview": "Hiện tại, Chính phủ và Bộ Y tế vẫn đang triển khai tiêm cho các đối tượng được ưu tiên, vì vậy nếu anh thuộc diện được tiêm theo chính sách thì anh có"
+    },
+    {
+      "doc_id": "doc_01077",
+      "n_occurrences": 3,
+      "splits": [
+        "train"
+      ],
+      "preview": "Hiện tại vaccine Covid-19 AstraZeneca đang được ưu tiên cho lực lượng tuyến đầu chống dịch là các bác sĩ, nhân viên y tế, người dân đang sống trong vù"
+    },
+    {
+      "doc_id": "doc_01119",
+      "n_occurrences": 3,
+      "splits": [
+        "train",
+        "test"
+      ],
+      "preview": "Rất tiếc hiện nay, vaccine Covid-19 có chống chỉ định với các trường hợp phản vệ từ độ 2 trở lên với bất cứ tác nhân nào."
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "meta": {
+    "generated_at": "2026-12-18T14:01:48+00:00",
+    "inputs": {
+      "answers_unique.jsonl": "58196d1579c83d64019fb7341da230f9f1f740c7ac3cd5631509b0c1829d4298",
+      "samples_dedup.jsonl": "6441537adef15fe26eebc1c8e8656185ed382baf642cd768b5cd948f5faf0e63"
+    },
+    "runtime_seconds": 16.3
+  },
+  "settings": {
+    "n": 5,
+    "threshold": 0.9,
+    "report_thresholds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      0.99
+    ],
+    "addressee_words": [
+      "anh",
+      "chị",
+      "bạn",
+      "em",
+      "cháu",
+      "cô",
+      "chú",
+      "ông",
+      "bà"
+    ],
+    "max_examples_per_class": 8
+  },
+  "answers": {
+    "documents": 9893,
+    "pairs_by_threshold": {
+      "0.8": 1595,
+      "0.85": 1036,
+      "0.9": 554,
+      "0.95": 172,
+      "0.99": 17
+    },
+    "pairs_at_threshold": 554,
+    "pairs_by_class": {
+      "case_punct_only": 59,
+      "addressee_only": 49,
+      "other": 446
+    },
+    "documents_involved": 292,
+    "clusters": 78,
+    "cluster_size_distribution": {
+      "2": 48,
+      "3": 11,
+      "4": 6,
+      "5": 4,
+      "6": 1,
+      "7": 3,
+      "8": 1,
+      "11": 1,
+      "15": 1,
+      "20": 1,
+      "38": 1
+    },
+    "largest_cluster_size": 38,
+    "pairs_by_split_combination": {
+      "train": 258,
+      "train-test": 161,
+      "train-dev": 84,
+      "dev-test": 20,
+      "train-dev-test": 18,
+      "test": 7,
+      "dev": 6
+    }
+  },
+  "questions": {
+    "pairs_by_threshold_incl_identical": {
+      "0.8": 57,
+      "0.85": 46,
+      "0.9": 37,
+      "0.95": 28,
+      "0.99": 27
+    },
+    "non_identical_pairs_at_threshold": 12,
+    "pairs_by_class": {
+      "case_punct_only": 3,
+      "addressee_only": 0,
+      "other": 9
+    },
+    "cross_split_pairs": {
+      "train-dev": 1,
+      "train-test": 4,
+      "dev-test": 0
+    }
+  },
+  "query_impact": {
+    "train": {
+      "queries": 7009,
+      "gt_doc_has_near_duplicate": 246,
+      "gt_doc_has_equivalent_variant": 117,
+      "question_has_near_duplicate_in_train": null
+    },
+    "dev": {
+      "queries": 993,
+      "gt_doc_has_near_duplicate": 33,
+      "gt_doc_has_equivalent_variant": 16,
+      "question_has_near_duplicate_in_train": 1
+    },
+    "test": {
+      "queries": 2013,
+      "gt_doc_has_near_duplicate": 68,
+      "gt_doc_has_equivalent_variant": 35,
+      "question_has_near_duplicate_in_train": 4
+    }
+  },
+  "largest_clusters": [
+    [
+      "doc_00457",
+      "doc_00649",
+      "doc_01130",
+      "doc_01251",
+      "doc_01952",
+      "doc_02006",
+      "doc_02293",
+      "doc_02536",
+      "doc_02832",
+      "doc_02901",
+      "doc_03165",
+      "doc_03253",
+      "doc_03384",
+      "doc_03622",
+      "doc_03835",
+      "doc_04003",
+      "doc_04085",
+      "doc_04132",
+      "doc_04249",
+      "doc_04333",
+      "doc_04618",
+      "doc_05444",
+      "doc_05617",
+      "doc_05625",
+      "doc_06540",
+      "doc_06753",
+      "doc_06917",
+      "doc_06995",
+      "doc_07001",
+      "doc_07186",
+      "doc_07667",
+      "doc_07779",
+      "doc_08023",
+      "doc_08791",
+      "doc_09335",
+      "doc_09459",
+      "doc_09656",
+      "doc_09695"
+    ],
+    [
+      "doc_01541",
+      "doc_01821",
+      "doc_02119",
+      "doc_02333",
+      "doc_02738",
+      "doc_02873",
+      "doc_02947",
+      "doc_03169",
+      "doc_03969",
+      "doc_04258",
+      "doc_05009",
+      "doc_05469",
+      "doc_05548",
+      "doc_05747",
+      "doc_06141",
+      "doc_06286",
+      "doc_07899",
+      "doc_08605",
+      "doc_08778",
+      "doc_09445"
+    ],
+    [
+      "doc_00702",
+      "doc_01170",
+      "doc_01265",
+      "doc_01693",
+      "doc_01701",
+      "doc_01802",
+      "doc_01806",
+      "doc_01881",
+      "doc_02360",
+      "doc_02504",
+      "doc_05388",
+      "doc_06534",
+      "doc_06654",
+      "doc_09348",
+      "doc_09748"
+    ],
+    [
+      "doc_00460",
+      "doc_01185",
+      "doc_01379",
+      "doc_02477",
+      "doc_02999",
+      "doc_03906",
+      "doc_04380",
+      "doc_05114",
+      "doc_07367",
+      "doc_07436",
+      "doc_08483"
+    ],
+    [
+      "doc_01275",
+      "doc_03087",
+      "doc_03378",
+      "doc_04069",
+      "doc_04855",
+      "doc_06608",
+      "doc_07187",
+      "doc_09029"
+    ],
+    [
+      "doc_00058",
+      "doc_02902",
+      "doc_05038",
+      "doc_05323",
+      "doc_07243",
+      "doc_08565",
+      "doc_09237"
+    ],
+    [
+      "doc_00069",
+      "doc_01388",
+      "doc_02916",
+      "doc_02956",
+      "doc_04732",
+      "doc_06896",
+      "doc_08382"
+    ],
+    [
+      "doc_00288",
+      "doc_00597",
+      "doc_00984",
+      "doc_01657",
+      "doc_06930",
+      "doc_07183",
+      "doc_08137"
+    ],
+    [
+      "doc_02146",
+      "doc_02208",
+      "doc_06779",
+      "doc_07725",
+      "doc_08498",
+      "doc_09375"
+    ],
+    [
+      "doc_00100",
+      "doc_02088",
+      "doc_05648",
+      "doc_06596",
+      "doc_07403"
+    ]
+  ]
+}

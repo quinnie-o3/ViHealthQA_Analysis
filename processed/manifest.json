@@ -1,0 +1,84 @@
+{
+  "dataset": "ViHealthQA",
+  "corpus_version": "bc95835a351b",
+  "corpus_version_definition": "first 12 hex chars of sha256(sha256(corpus.jsonl) + sha256(queries.jsonl) + sha256(qrels.jsonl))",
+  "generated_at": "2026-12-18T14:01:59+00:00",
+  "raw": {
+    "source": "https://huggingface.co/datasets/tarudesu/ViHealthQA",
+    "git_revision": "d90a62deedfc822a15de3f35535bb41474e4d3f4",
+    "files": {
+      "data/raw/test.csv": "6b415860d968e1004eb1435c8b2b3ad474cc0d22de74127a283f453eb488674b",
+      "data/raw/train.csv": "84da24ef324fcf5f88ded7dbda6443a3ff361e2b66f4f7cb4e777272127ea37e",
+      "data/raw/val.csv": "e120a4e949909d395dc43773f2cfe0f856c43fd5f8538710c0a4165780b87530"
+    }
+  },
+  "config": {
+    "configs/rq1.yaml": "661cdf11018d645d383f6a90ae92eda72e2d92fb0b1f2f21d64b63327f7441a9"
+  },
+  "code": {
+    "scripts/build_dataset.py": "13020a9787c433c149a84f1017435e21c2d8892d1fe02cf456cbc1d79f769d41",
+    "scripts/clean_data.py": "03f530172fa1a7bd072b05dabd5f747c29d91e4136a22a96d78ffe21fde1feaf",
+    "scripts/dataset_stats.py": "87b6777085ff670b90f637251b2ae1928b5daf0d82c3de600ce338ca105f4ad9",
+    "scripts/dedup_data.py": "82e76565bbce3cafacd233f569924a0a079df643ee1c5eb180814682584345d4",
+    "scripts/near_dup_report.py": "07db4d81374fd0f0a5991e870e8bd640e8001383d48ca523bd8b3c288ebc7dec",
+    "scripts/pii_scan.py": "c96982f00b7407220bd3a87ad23cc16d1d2b9d595200b61402163b19f4468c86",
+    "scripts/prepare_data.py": "51e17a3007330aee6aadcec55bfb99accbf8e64ec224f330b6126def7d0e002d",
+    "scripts/select_dev_subset.py": "f3ce4036065a8b9f60f7205594b8208ad8c30839bdadc353b37d6dd6d207a291",
+    "scripts/validate_data.py": "5240f1084866ad120524ce0b1687dd191df0a9fb9acfc36245296e3280d3b8ef",
+    "scripts/write_manifest.py": "ef9a3de6e3e82284a5f4430e6a35415d4e91a95eaedfdd3a1f72a91b41a3e102",
+    "src/preprocessing/__init__.py": "91794211d5164bd2d4fb973fe274d51189a6864c7f50a3b97e3a3821004a7a14",
+    "src/preprocessing/build.py": "eb17a0f1f6f732e6394d866ee5ce0416abf7c8043646c3d37e9c996b4a39621c",
+    "src/preprocessing/clean.py": "e1c5d0d78b82a7dc34cfa4abe4ad627a570eef70791015944bdf8922992f8f6e",
+    "src/preprocessing/dedup.py": "d9dc0f09d190c33ad24dbbe137e8cdc94ccf968de8a07c8095f00ee11d4ec06b",
+    "src/preprocessing/loader.py": "ee050eeb1f8afec12ecb1e6e823be61badfa20dfe7fec29f42d4a0ab01c8af82",
+    "src/preprocessing/near_dup.py": "6f58d9d71feaaff9446bfb886963de27567ea4193abcfd60c5742d0aa0527fbe",
+    "src/preprocessing/normalize.py": "cddee87046c5f2cae0c8fe9053dd94d93e6f46a79d04acaf518ac29fc2a328b9",
+    "src/preprocessing/pii.py": "735381ecbeee88d15a5ab8c71406f49c53dc1e1c1b14ab5ece93c5feb4b5e873",
+    "src/preprocessing/subset.py": "59225fa9b06922af608a978fa19d1fad62610b8faf2c974b35e0abc77b7e45c5",
+    "src/preprocessing/utils.py": "267c10f30520ae8e05020dd1b04d34d37808e3c4c826efd11c8e8aeeef0b70dd",
+    "src/preprocessing/validate.py": "96d0f40d376ed41bbeab71d74ea2cb840aa3c826d43880746b0ac2c64bfe272a"
+  },
+  "interim": {
+    "data/interim/answers_unique.jsonl": "58196d1579c83d64019fb7341da230f9f1f740c7ac3cd5631509b0c1829d4298",
+    "data/interim/cleaning_events.jsonl": "2212200240e9ec62db5897a3067c445ead922186319dc146f81b24b7a9586e26",
+    "data/interim/cleaning_report.json": "86d1866a05f6e5abba24707f2647df52a10f202b712c47a47987369333e161d1",
+    "data/interim/cleaning_report.md": "4424b4d13b97166d7ab02e0d79430cbc53666622caea55a47e223eac3b95d3b1",
+    "data/interim/dedup_report.json": "eb570c686cf531515031a9d6fcdf04e29bc1fceb28e1b8d793b60d5326c52412",
+    "data/interim/dedup_report.md": "942c02082f2947343ba8a244637685e90e1c9799fcee7bf6f35caa900cea38dc",
+    "data/interim/near_duplicate_answer_pairs.jsonl": "8cf7bf376850a071b6759754645ca4992c49d619a434c7e4f2d4b4fc5e6de6ca",
+    "data/interim/near_duplicate_query_flags.jsonl": "61cebc2ad3e660ebce30e26cb0ab50a2726e4ca35e7adc43bc79e30c275cabf6",
+    "data/interim/near_duplicate_question_pairs.jsonl": "d286169f117c0437aba6af5697678c3070925441178a8f34a5013aa12ebd62aa",
+    "data/interim/near_duplicate_report.json": "944b1555ae980b6f1e81c2d4a7a3d14687629b160e52ee091412894043205d56",
+    "data/interim/near_duplicate_report.md": "0ad59dcd7d7f44bddcc0fe41866d42135df4613766f52107422ccfb553a26e39",
+    "data/interim/pii_findings.jsonl": "0ce8b93dde2325aec08e5497ca7d9f6e4e980c2cf6afb1e20cfeb04e51012a7d",
+    "data/interim/pii_report.json": "a8e94ecd8c8411069c80b8ea22ad37ebd2e28d3a5b414618992471f8d0b82544",
+    "data/interim/pii_report.md": "90af94ae1d84041a449a9b4ca1c3727db6eed27949c79cf69f1d5e761d25e51b",
+    "data/interim/samples_clean.jsonl": "5c94c8e251aded28ad7b427d95503cbbe78bdd7a46cc5ebcb773380f090c8ecf",
+    "data/interim/samples_dedup.jsonl": "6441537adef15fe26eebc1c8e8656185ed382baf642cd768b5cd948f5faf0e63"
+  },
+  "processed": {
+    "data/processed/build_summary.json": "d6be2d57464af6a32012912e2b1ad5c4259064e4df457382276e997d9056ec02",
+    "data/processed/corpus.jsonl": "4c21b64f9e99b05357f308a250cf2223d5bc934d8ddbb7719dc062cd46caf089",
+    "data/processed/dataset_statistics.json": "efb1a9982e5a40c9f1d0b7c6ce588f1f9fecae42108e224c4cb44941d8977d9b",
+    "data/processed/dataset_statistics.md": "4af3345c2706a56d1b238696278ae83dfe253ae49b3c24961f096e0cc32b6b73",
+    "data/processed/dev_query_ids.json": "183324c4972da4afc5bec854e08dee575a2844551a52b1dd84dc91674bcc6e67",
+    "data/processed/doc_sources.jsonl": "bd7856ce9f75d3ea0646b1e159215439992f568ed5f33569717fa2c4b12de9fb",
+    "data/processed/excluded_rows.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/processed/qrels.jsonl": "b2dbcd6f88184f48cf7e3838aa943becc8ec847278eb3f67d2a0ca94bf7f1cbe",
+    "data/processed/queries.jsonl": "cb0241862858aa7470d8a554408fefda7fb17c3bfaeaa3007e7bc6b74b82f97b",
+    "data/processed/query_metadata.jsonl": "e8e9f92651eaecaf67473d750687981ecce19aea5c00e18603db353c631efd15",
+    "data/processed/validation_report.json": "038b2e18a15f3947b5cfcfab5f42035e686077fb0cbdfb253c7c8c71f19a035d",
+    "data/processed/validation_report.md": "b2baa407b33271ddc23586954485ee53b49af477e4fb7a4d0f2a84fc8a8d713c"
+  },
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "pandas": "3.0.2",
+      "numpy": "2.2.5",
+      "scipy": "1.15.2",
+      "pyyaml": "6.0.3",
+      "pytest": "8.4.2"
+    }
+  }
+}
