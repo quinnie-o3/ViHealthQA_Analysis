@@ -3,7 +3,8 @@
 Usage (from the repository root):
     python scripts/make_colab_bundle.py          # -> colab/ViHealthQA_code.zip
 
-Upload the zip to /content on Colab (Files panel) and run notebooks/rq1_baselines.ipynb. Data are NOT included: the notebook
+Upload the zip to /content on Colab (Files panel) and run notebooks/rq1_baselines.ipynb (baselines)
+or notebooks/rq1_csqe.ipynb (query expansion). Data are NOT included: the notebook
 clones the raw dataset from Hugging Face (pinned revision) and re-runs the
 deterministic preprocessing, then checks the corpus_version.
 """
@@ -15,7 +16,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INCLUDE = ["src", "scripts", "configs", "tests", "notebooks", "requirements.txt", "requirements-dense.txt",
+INCLUDE = ["src", "scripts", "configs", "tests", "notebooks", "requirements.txt", "requirements-dense.txt", "requirements-csqe.txt",
            "README.md", "PARTNER_TASK.md"]
 
 

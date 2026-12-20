@@ -124,3 +124,30 @@ hybrid:
 
 comparison:
   methods: [bm25, dense_e5, hybrid_rrf]
+
+# ---------------------------------------------------------------------------
+# Query expansion – KEQE and CSQE (Lei et al., EACL 2024) – scripts/run_csqe.py
+# Paper: KEQE N = 5; CSQE N = 2 KEQE + 2 corpus-originated; temperature 1.0; top-10 BM25
+# documents cut to 128 tokens; expanded query = [q]*len(KEQE) + expansions, "\n", lower-cased.
+csqe:
+  conditions: [bm25_keqe, bm25_csqe, e5_csqe]   # e5_csqe reuses the CSQE generations (no extra LLM call)
+  llm:
+    backend: hf                       # transformers + bitsandbytes
+    model: Qwen/Qwen2.5-7B-Instruct
+    revision: null                    # null = resolve the Hub commit at run time; recorded in run_meta and cache
+    quantization: nf4                 # 4-bit NF4 (double quant), fp16 compute – fits a Colab T4
+  keqe_n: 5
+  csqe_keqe_n: 2
+  csqe_extract_n: 2
+  share_keqe_generations: false       # false: CSQE samples its own 2 KEQE passages (independent of bm25_keqe)
+  temperature: 1.0
+  top_p: 1.0                          # no top-k, no repetition penalty (overrides Qwen's generation_config)
+  max_new_tokens: 1024
+  keep_passage_num: 10                # BM25 top-k documents shown to the LLM
+  max_doc_words: 128                  # underthesea words per document in the prompt
+  lowercase_expanded_query: true      # official code; irrelevant for BM25 (tokenizer lower-cases anyway)
+  dense_expansion_prefix: "passage: " # E5 prefix of each expansion in e5_csqe (query keeps "query: ")
+  prompts: configs/csqe_prompts_vi.yaml
+  example: configs/csqe_example_vi.json
+  cache_dir: outputs/csqe/llm_cache   # override with --cache-dir (e.g. Google Drive) to survive disconnects
+  seeds: [1, 2, 3]

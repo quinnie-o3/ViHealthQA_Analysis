@@ -1,0 +1,27 @@
+# Prompts of KEQE and CSQE – Vietnamese translation of the official code
+# (github.com/Yibin-Lei/CSQE, csqe.py, function progressive_query_rewrite).
+# Source for review: docs/csqe/prompt_vi_de_duyet.md (partner review, 20/12/2026).
+#
+# Placeholders (replaced literally, not with str.format): {query}, {documents}
+#   {documents} = "1. <doc 1>\n2. <doc 2>\n..." (documents cut to csqe.max_doc_words words)
+#
+# approved: set to true ONLY after the team has reviewed the translation and chosen
+# "truy vấn" or "câu hỏi" (question 3.1). scripts/run_csqe.py refuses to call the LLM otherwise.
+approved: false
+status: "BẢN DỊCH CHƯA DUYỆT – chờ partner góp ý (docs/csqe/prompt_vi_de_duyet.md)"
+language: vi
+
+keqe:
+  system: "Bạn là một trợ lý hữu ích."
+  user: "Hãy viết một đoạn văn để trả lời câu hỏi\nCâu hỏi: {query}\nĐoạn văn:"
+
+csqe:
+  system: >-
+    Bạn là một trợ lý tìm kiếm hiệu quả. Tôi sẽ cung cấp cho bạn một truy vấn và các tài liệu được truy xuất
+    ban đầu cho truy vấn đó. Bạn sẽ bắt đầu bằng việc xem xét các tài liệu được truy xuất ban đầu và xác định
+    những tài liệu có liên quan, dù chỉ một phần, đến truy vấn. Sau khi xác định được các tài liệu liên quan,
+    bạn sẽ trích ra những câu then chốt trong từng tài liệu góp phần làm nên sự liên quan đó.
+  user: "Truy vấn: \"{query}\"\nCác tài liệu được truy xuất:\n{documents}\n\nBạn sẽ bắt đầu bằng việc xem xét các tài liệu được truy xuất ban đầu và xác định những tài liệu có liên quan, dù chỉ một phần, đến truy vấn. Sau khi xác định được các tài liệu liên quan, bạn sẽ trích ra những câu then chốt trong từng tài liệu góp phần làm nên sự liên quan đó."
+  # first line of the one-shot assistant answer (the example answer must start with it)
+  answer_opening: "Dựa trên truy vấn \"{query}\", tôi đã xem xét các tài liệu được truy xuất ban đầu. Dưới đây là các tài liệu liên quan và những câu then chốt được trích từ mỗi tài liệu:"
+  document_label: "Tài liệu"

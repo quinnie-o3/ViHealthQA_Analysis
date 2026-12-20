@@ -1,0 +1,5 @@
+# Query expansion (scripts/run_csqe.py) – Qwen2.5-7B-Instruct in 4-bit on a GPU (e.g. Colab T4).
+# Install together with requirements.txt and requirements-dense.txt (E5+CSQE uses the dense retriever).
+transformers>=4.45
+accelerate>=0.34
+bitsandbytes>=0.43

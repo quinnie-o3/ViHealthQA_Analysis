@@ -103,6 +103,31 @@ python scripts/evaluate_run.py --run outputs/rq1/sanity/random_results.jsonl --q
 Stage 1 uses `--queries smoke` (20 dev queries); stage 3 (final) uses `--queries test --final` and only with the frozen configuration.
 On Colab: `notebooks/rq1_baselines.ipynb` with the code bundle from `python scripts/make_colab_bundle.py` (see `PARTNER_TASK.md`).
 
+## 6b. Query expansion: KEQE and CSQE (Lei et al., EACL 2024)
+
+| Condition | What is retrieved with | LLM calls per query |
+|---|---|---|
+| `bm25_keqe` | BM25, query `[q]*5 + 5 LLM passages` | 1 call, n = 5 (KEQE prompt) |
+| `bm25_csqe` | BM25, query `[q]*2 + 2 LLM passages + 2 key-sentence strings` | 2 calls, n = 2 each (KEQE prompt; CSQE prompt with the BM25 top-10, one-shot) |
+| `e5_csqe` | E5, mean of the query embedding and the embeddings of the 4 expansions | none extra (reuses `bm25_csqe` generations) |
+
+Settings follow the paper and the official code (`github.com/Yibin-Lei/CSQE`): temperature 1.0 (no top-k, no repetition
+penalty), 1024 new tokens, top-10 BM25 documents cut to 128 words (underthesea), key sentences = text in straight double
+quotes, pieces joined with "\n" and lower-cased. LLM: Qwen2.5-7B-Instruct, 4-bit NF4 (`requirements-csqe.txt`, GPU).
+Vietnamese prompts: `configs/csqe_prompts_vi.yaml`; one-shot example: `configs/csqe_example_vi.json`, built from the filled
+template with `python scripts/build_csqe_example.py`. **Both must be marked `approved: true` before any run.**
+
+```bash
+python scripts/run_csqe.py --queries smoke --seed 1                       # stage 1 (Colab: notebooks/rq1_csqe.ipynb)
+python scripts/run_csqe.py --queries dev_subset --seed 1 --cache-dir <dir> # stage 2; seeds 1, 2, 3
+python scripts/compare_baselines.py --queries dev_subset --tag csqe_s1 --methods bm25 dense_e5 hybrid_rrf bm25_keqe_s1 bm25_csqe_s1 e5_csqe_s1
+```
+
+Every LLM answer is stored in `<cache-dir>/seed<seed>.jsonl` (key = model, revision, sampling parameters, exact messages,
+seed, query, call): a stopped run resumes, and a finished run is re-scored without a GPU. `<name>_expansions.jsonl` keeps,
+per query, the BM25 top-10, the raw LLM answers, the key sentences, the expanded query and the time split
+(first round / LLM / second round). Reported latency is end-to-end and includes the LLM time.
+
 ## 7. Reproducibility
 
 `data/processed/manifest.json` records SHA-256 hashes of the raw files, config, code and all outputs, the package versions, and a `corpus_version` id. Re-running the pipeline produces identical `corpus.jsonl`, `queries.jsonl`, `qrels.jsonl` and dev subset. Every experiment should record the `corpus_version`.
