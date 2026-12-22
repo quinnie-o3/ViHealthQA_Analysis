@@ -31,3 +31,14 @@ checkpoints/
 .vscode/
 Thumbs.db
 desktop.ini
+
+# Result packages sent between team members (zip at the repository root:
+# rq1_outputs*.zip, csqe_smoke_s1.zip, csqe_dev_subset_s*.zip, ...) – kept locally, never pushed
+/*.zip
+
+# Partner's copies of the CSQE prompt/example at the root; the versions used by the code live in configs/
+/csqe_example_vi.json
+/csqe_prompts_vi.yaml
+
+# TEMPORARY – draft hand-off with blanks (deadline, commit, sha). Delete this line when it is sent to the partner.
+/docs/csqe/HANDOFF_partner_CSQE_dev.md

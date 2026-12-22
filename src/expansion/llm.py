@@ -48,10 +48,15 @@ class QwenHF:
                                        bnb_4bit_compute_dtype=torch.float16)  # T4 has no bfloat16
         elif self.quantization not in (None, "none"):
             raise ValueError(f"unknown quantization '{self.quantization}'")
+        import transformers
+        from packaging.version import Version
+
+        # transformers >= 4.56 renamed torch_dtype to dtype (the old name is deprecated in 5.x)
+        dtype_kw = "dtype" if Version(transformers.__version__) >= Version("4.56") else "torch_dtype"
         self.tokenizer = AutoTokenizer.from_pretrained(self.model_name, revision=self.revision)
         self.model = AutoModelForCausalLM.from_pretrained(self.model_name, revision=self.revision,
-                                                          quantization_config=quant, torch_dtype=torch.float16,
-                                                          device_map=self.device)
+                                                          quantization_config=quant, device_map=self.device,
+                                                          **{dtype_kw: torch.float16})
         self.model.eval()
         self.load_seconds = round(time.perf_counter() - t0, 1)
         return self

@@ -134,7 +134,7 @@ csqe:
   llm:
     backend: hf                       # transformers + bitsandbytes
     model: Qwen/Qwen2.5-7B-Instruct
-    revision: null                    # null = resolve the Hub commit at run time; recorded in run_meta and cache
+    revision: a09a35458c702b33eeacc393d103063234e8bc28   # Hub commit, pinned 20/12/2026 (Colab T4 check: loads in 4-bit, 6.4 GB)
     quantization: nf4                 # 4-bit NF4 (double quant), fp16 compute – fits a Colab T4
   keqe_n: 5
   csqe_keqe_n: 2

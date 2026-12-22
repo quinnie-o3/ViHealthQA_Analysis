@@ -30,8 +30,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import statistics
 import sys
+
+# bm25s initializes JAX at import time when JAX is installed (Colab), and JAX then pre-allocates 75% of the GPU
+# memory in this process, leaving too little for the LLM. BM25 here never needs JAX: keep it on the CPU.
+os.environ.setdefault("JAX_PLATFORMS", "cpu")
+os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -138,10 +144,12 @@ def run(cfg: dict, queries_name: str, seed: int, conditions: list[str], cache_di
         docs = [trunc_cache[d][0] for d in first.doc_ids]
         try:
             exp = expander.expand(q, queries[q], docs, conditions)
-            err = None if not first.error else f"first round: {first.error}"
-        except Exception as e:  # noqa: BLE001 – recorded per query; the cache keeps finished calls
-            exp, err = {}, f"{type(e).__name__}: {e}"
-            print(f"  ! {q}: {err}", flush=True)
+        except Exception as e:  # noqa: BLE001
+            # An LLM failure (model cannot load, CUDA out of memory, ...) stops the whole run: no result file is
+            # written, so a broken run can never be scored as zeros. Finished calls stay in the cache -> rerun resumes.
+            raise RuntimeError(f"LLM step failed at query {q} ({i}/{len(ids)}): {type(e).__name__}: {e}. "
+                               f"No results written; {len(cache)} calls are in {cache.path} – fix and rerun to resume.") from e
+        err = None if not first.error else f"first round: {first.error}"
         for c in conditions:
             e = exp.get("keqe" if c == "bm25_keqe" else "csqe")
             if err or e is None:
@@ -239,6 +247,8 @@ def main() -> None:
         run(cfg, args.queries, args.seed, args.conditions or cfg["csqe"]["conditions"], cache_dir, final=args.final,
             tag=args.tag)
     except NotApprovedError as e:
+        sys.exit(f"DỪNG: {e}")
+    except RuntimeError as e:
         sys.exit(f"DỪNG: {e}")
 
 

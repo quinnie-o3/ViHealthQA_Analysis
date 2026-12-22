@@ -19,6 +19,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tests"))  # helpers of other test modules (a site-packages "tests" package may shadow ours)
 
 from src.expansion.cache import LLMCache, call_seed  # noqa: E402
 from src.expansion.csqe import ExpansionConfig, Expander  # noqa: E402
@@ -237,7 +238,7 @@ def test_share_keqe_option(tmp_path):
 
 # ------------------------------------------------------------------------- dense averaging
 def test_averaged_embedding():
-    from tests.test_dense_hybrid import FakeEncoder
+    from test_dense_hybrid import FakeEncoder
     from src.retrieval.dense import DenseRetriever
 
     d = DenseRetriever(["doc_1", "doc_2"], index="numpy", encoder=FakeEncoder()).build(["sốt cao", "ho khan"])
@@ -284,7 +285,7 @@ def test_run_end_to_end_resume_and_guards(tmp_path):
     pytest.importorskip("underthesea")
     sys.path.insert(0, str(ROOT / "scripts"))
     from run_csqe import run
-    from tests.test_dense_hybrid import FakeEncoder
+    from test_dense_hybrid import FakeEncoder
 
     cfg = tiny_project(tmp_path)
     llm = FakeLLM()
@@ -311,3 +312,25 @@ def test_run_end_to_end_resume_and_guards(tmp_path):
     with pytest.raises(NotApprovedError):
         run(cfg2, "smoke", 1, ["bm25_csqe"], tmp_path / "cache2", llm=FakeLLM(), llm_identity=IDENT,
             root=tmp_path / "unapproved")
+
+
+class BrokenLLM(FakeLLM):
+    def generate(self, *a, **k):
+        raise MemoryError("CUDA out of memory")
+
+
+def test_llm_failure_stops_run_without_results(tmp_path):
+    pytest.importorskip("bm25s")
+    pytest.importorskip("underthesea")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from run_csqe import run
+
+    cfg = tiny_project(tmp_path)
+    with pytest.raises(RuntimeError, match="No results written"):
+        run(cfg, "smoke", 1, ["bm25_csqe"], tmp_path / "cache", llm=BrokenLLM(), llm_identity=IDENT, root=tmp_path)
+    assert not list((tmp_path / "outputs/rq1/smoke").glob("bm25_csqe_*")) if (tmp_path / "outputs/rq1/smoke").exists() else True
+
+    def cannot_load():
+        raise OSError("model download failed")
+    with pytest.raises(RuntimeError, match="OSError"):
+        run(cfg, "smoke", 1, ["bm25_keqe"], tmp_path / "cache", load_llm=cannot_load, llm_identity=IDENT, root=tmp_path)
