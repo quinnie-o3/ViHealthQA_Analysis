@@ -40,15 +40,20 @@ class ExpansionConfig:
     max_new_tokens: int = 1024
     share_keqe: bool = False
     lowercase: bool = True
+    top_k: int | None = None          # None = no top-k (paper); Qwen default = 20
+    repetition_penalty: float = 1.0   # 1.0 = off (paper); Qwen default = 1.05
 
     @classmethod
     def from_cfg(cls, c: dict) -> "ExpansionConfig":
         return cls(c["keqe_n"], c["csqe_keqe_n"], c["csqe_extract_n"], c["temperature"], c["top_p"],
-                   c["max_new_tokens"], c["share_keqe_generations"], c["lowercase_expanded_query"])
+                   c["max_new_tokens"], c["share_keqe_generations"], c["lowercase_expanded_query"],
+                   c.get("top_k"), c.get("repetition_penalty", 1.0))
 
     def sampling(self) -> dict:
-        return {"temperature": self.temperature, "top_p": self.top_p, "top_k": None, "repetition_penalty": 1.0,
-                "max_new_tokens": self.max_new_tokens}
+        # same keys/values as before for the paper setting (top_k None, repetition_penalty 1.0),
+        # so cache keys of earlier runs stay valid
+        return {"temperature": self.temperature, "top_p": self.top_p, "top_k": self.top_k,
+                "repetition_penalty": self.repetition_penalty, "max_new_tokens": self.max_new_tokens}
 
 
 class Expander:
@@ -73,8 +78,11 @@ class Expander:
                 raise RuntimeError("cache miss and no LLM available")
             self.llm = self._load_llm()
         s = call_seed(self.seed, query_id, call)
+        extra = {}
+        if self.cfg.top_k is not None or self.cfg.repetition_penalty != 1.0:
+            extra = {"top_k": self.cfg.top_k or 0, "repetition_penalty": self.cfg.repetition_penalty}
         g = self.llm.generate(messages, n=n, seed=s, temperature=self.cfg.temperature, top_p=self.cfg.top_p,
-                              max_new_tokens=self.cfg.max_new_tokens)
+                              max_new_tokens=self.cfg.max_new_tokens, **extra)
         if len(g.texts) != n:
             raise RuntimeError(f"{query_id}/{call}: expected {n} generations, got {len(g.texts)}")
         rec = {"key": key, "query_id": query_id, "call": call, "seed": self.seed, "call_seed": s,

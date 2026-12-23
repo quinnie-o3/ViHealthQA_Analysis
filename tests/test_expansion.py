@@ -176,7 +176,7 @@ class FakeLLM:
     def __init__(self):
         self.calls = []
 
-    def generate(self, messages, n, seed, temperature=1.0, top_p=1.0, max_new_tokens=1024):
+    def generate(self, messages, n, seed, temperature=1.0, top_p=1.0, max_new_tokens=1024, **sampling):
         self.calls.append((messages, n, seed))
         q = messages[-1]["content"]
         if messages[0]["content"].startswith("Bạn là một trợ lý hữu ích") or "passage" in messages[0]["content"]:

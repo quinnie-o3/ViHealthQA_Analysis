@@ -1,0 +1,62 @@
+{
+ "approved": true,
+ "status": "TỰ DUYỆT ĐỂ CHẠY THỬ – Nguyễn Trương Yến Nhi, 23/12/2026 (chờ chủ repo xác nhận)",
+ "source": "docs/csqe/vi_du_mau_csqe_DIEN_VAO.md",
+ "built_at": "2026-12-20T05:58:59+00:00",
+ "query_id": "q_06429",
+ "original_id": "train:6429",
+ "question": "Trẻ sơ sinh đi tiểu ra màu hồng là dấu hiệu bệnh gì?",
+ "gold_rank": 3,
+ "docs": [
+  {
+   "n": 1,
+   "doc_id": "doc_02685",
+   "bm25_rank": 1,
+   "is_gold": false,
+   "label": "relevant",
+   "text": "Nếu trẻ đi tiểu ra máu hồng đỏ có dây dính, en nên khám bác sĩ sớm. Nếu bé tiểu ra dịch màu cà rốt nhạt, cảm thấy có lợn cợn bột nhỏ, toàn trạng bé hoàn toàn bình thường thì mẹ đừng lo. Mẹ ở nhà theo dõi bởi khi bé tiểu bình thường trong nước tiểu có thành phần cặn, khi gặp không khí cặn chuyển sang màu cà rốt."
+  },
+  {
+   "n": 2,
+   "doc_id": "doc_06926",
+   "bm25_rank": 2,
+   "is_gold": false,
+   "label": "partial",
+   "text": "Thường xuyên kích thích đi tiểuCảm giác đau buốt và nóng rát khi đi tiểuĐi nhiều nhưng lượng nước tiểu ítNước tiểu có nhiều bọtNước tiểu màu hồng, màu đỏ hoặc màu cola - đây là dấu hiệu có máu trong nước tiểuNước tiểu có mùi nặngChồng bạn có triệu chứng viêm đường tiết niệu. Vì vậy, chồng bạn cần thăm khám bác sĩ chuyên khoa Tiết niệu để chẩn đoán và kê toa điều trị."
+  },
+  {
+   "n": 3,
+   "doc_id": "doc_06370",
+   "bm25_rank": 3,
+   "is_gold": true,
+   "label": "relevant",
+   "text": "Việc bé tiểu ra có màu hồng bố mẹ nên xem nó hồng hay màu cam, sờ vào có độ nhám dưới tay hay chỉ là các sợi tơ huyết bám dính. Thông thường các em bé có thể tiểu ra tinh thể urat trong nước tiểu, tinh thể này kết hợp với không khí sẽ có màu carot và có bột nhám dưới tay khi chạm vào. Nếu đúng vậy bạn có thể yên tâm để nhà theo dõi."
+  },
+  {
+   "n": 4,
+   "doc_id": "doc_09123",
+   "bm25_rank": 4,
+   "is_gold": false,
+   "label": "irrelevant",
+   "text": "Trẻ sơ sinh xuất hiện mụn đỏ có mủ, khi mủ vỡ ra thì làn da bé đỏ tấy, bong da, sần sùi, có hiện tượng lan rộng sang vùng da khác là dấu hiệu giống với bệnh viêm da. Dù là nguyên nhân gì thì cũng sẽ ảnh hưởng đến bé. Bạn nên đưa bé đến bác sĩ da liễu khám, nếu cần thiết thì làm xét nghiệm phù hợp để hỗ trợ chẩn đoán và đưa ra hướng điều trị phù hợp bạn nhé."
+  }
+ ],
+ "answer": "Dựa trên truy vấn \"Trẻ sơ sinh đi tiểu ra màu hồng là dấu hiệu bệnh gì?\", tôi đã xem xét các tài liệu được truy xuất ban đầu. Dưới đây là các tài liệu liên quan và những câu then chốt được trích từ mỗi tài liệu:\nTài liệu 1:\n\"Nếu trẻ đi tiểu ra máu hồng đỏ có dây dính, en nên khám bác sĩ sớm.\"\n\"Nếu bé tiểu ra dịch màu cà rốt nhạt, cảm thấy có lợn cợn bột nhỏ, toàn trạng bé hoàn toàn bình thường thì mẹ đừng lo.\"\n\nTài liệu 2:\n\"Nước tiểu màu hồng, màu đỏ hoặc màu cola - đây là dấu hiệu có máu trong nước tiểu\"\n\nTài liệu 3:\n\"Việc bé tiểu ra có màu hồng bố mẹ nên xem nó hồng hay màu cam, sờ vào có độ nhám dưới tay hay chỉ là các sợi tơ huyết bám dính.\"\n\"Thông thường các em bé có thể tiểu ra tinh thể urat trong nước tiểu, tinh thể này kết hợp với không khí sẽ có màu carot và có bột nhám dưới tay khi chạm vào.\"\n\"Nếu đúng vậy bạn có thể yên tâm để nhà theo dõi.\"",
+ "key_sentences": {
+  "1": [
+   "Nếu trẻ đi tiểu ra máu hồng đỏ có dây dính, en nên khám bác sĩ sớm.",
+   "Nếu bé tiểu ra dịch màu cà rốt nhạt, cảm thấy có lợn cợn bột nhỏ, toàn trạng bé hoàn toàn bình thường thì mẹ đừng lo."
+  ],
+  "2": [
+   "Nước tiểu màu hồng, màu đỏ hoặc màu cola - đây là dấu hiệu có máu trong nước tiểu"
+  ],
+  "3": [
+   "Việc bé tiểu ra có màu hồng bố mẹ nên xem nó hồng hay màu cam, sờ vào có độ nhám dưới tay hay chỉ là các sợi tơ huyết bám dính.",
+   "Thông thường các em bé có thể tiểu ra tinh thể urat trong nước tiểu, tinh thể này kết hợp với không khí sẽ có màu carot và có bột nhám dưới tay khi chạm vào.",
+   "Nếu đúng vậy bạn có thể yên tâm để nhà theo dõi."
+  ]
+ },
+ "author": "Nguyễn Trương Yến Nhi",
+ "date": "20/12/2026",
+ "reason": "Câu hỏi ngắn, rõ, một ý; câu trả lời đúng (★, hạng 3) dễ nhận ra và 4 tài liệu đầu có đủ ba mức liên quan / liên quan một phần / không liên quan, giống cấu trúc ví dụ gốc của bài báo. Không chọn ứng viên 3 (vaccine Covid) vì chủ đề này chiếm tỷ lệ lớn trong dev/test và có tài liệu gần trùng với câu trả lời đúng."
+}

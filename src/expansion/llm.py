@@ -66,7 +66,7 @@ class QwenHF:
         return {"model": self.model_name, "revision": self.revision, "quantization": self.quantization}
 
     def generate(self, messages: list[dict], n: int, seed: int, temperature: float = 1.0, top_p: float = 1.0,
-                 max_new_tokens: int = 1024) -> Generation:
+                 max_new_tokens: int = 1024, top_k: int = 0, repetition_penalty: float = 1.0) -> Generation:
         import torch
 
         text = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
@@ -77,8 +77,8 @@ class QwenHF:
             torch.cuda.synchronize()
         t0 = time.perf_counter()
         with torch.no_grad():
-            out = self.model.generate(**inputs, do_sample=True, temperature=temperature, top_p=top_p, top_k=0,
-                                      repetition_penalty=1.0, max_new_tokens=max_new_tokens, num_return_sequences=n,
+            out = self.model.generate(**inputs, do_sample=True, temperature=temperature, top_p=top_p, top_k=top_k,
+                                      repetition_penalty=repetition_penalty, max_new_tokens=max_new_tokens, num_return_sequences=n,
                                       pad_token_id=self.tokenizer.pad_token_id or self.tokenizer.eos_token_id)
         if torch.cuda.is_available():
             torch.cuda.synchronize()
