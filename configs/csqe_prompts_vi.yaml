@@ -8,7 +8,7 @@
 # approved: set to true ONLY after the team has reviewed the translation and chosen
 # "truy vấn" or "câu hỏi" (question 3.1). scripts/run_csqe.py refuses to call the LLM otherwise.
 approved: true
-status: "TỰ DUYỆT ĐỂ CHẠY THỬ – Nguyễn Trương Yến Nhi, 23/12/2026 (đồng ý cả 5 khối, giữ \"truy vấn\"; chờ chủ repo xác nhận)"
+status: "ĐÃ DUYỆT – Nguyễn Thị Quỳnh Nhi (chủ repo), 26/12/2026; Nguyễn Trương Yến Nhi góp ý: đồng ý cả 5 khối, giữ \"truy vấn\""
 language: vi
 
 keqe:

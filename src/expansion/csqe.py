@@ -7,6 +7,7 @@ Paper settings (Sec. 2–3, and official code csqe.py):
   [q]*2 + 2 passages + 2 key-sentence strings (code: the query is repeated
   len(KEQE) times). Pieces joined with "\n" and lower-cased.
 * temperature 1.0, max 1024 new tokens, documents cut to 128 words.
+  (This project samples with Qwen's recommended values instead, see configs/rq1.yaml.)
 
 Calls per query (``share_keqe=False``, default – generations of the two methods
 are independent, as two separate runs of the official code would be):
