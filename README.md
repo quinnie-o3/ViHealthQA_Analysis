@@ -111,8 +111,9 @@ On Colab: `notebooks/rq1_baselines.ipynb` with the code bundle from `python scri
 | `bm25_csqe` | BM25, query `[q]*2 + 2 LLM passages + 2 key-sentence strings` | 2 calls, n = 2 each (KEQE prompt; CSQE prompt with the BM25 top-10, one-shot) |
 | `e5_csqe` | E5, mean of the query embedding and the embeddings of the 4 expansions | none extra (reuses `bm25_csqe` generations) |
 
-Settings follow the paper and the official code (`github.com/Yibin-Lei/CSQE`): temperature 1.0 (no top-k, no repetition
-penalty), 1024 new tokens, top-10 BM25 documents cut to 128 words (underthesea), key sentences = text in straight double
+Settings follow the paper and the official code (`github.com/Yibin-Lei/CSQE`) except for sampling: temperature 0.7,
+top_p 0.8, top_k 20, repetition_penalty 1.05 (Qwen's recommended values) instead of temperature 1.0, because with the paper
+setting Qwen often switched to Chinese (smoke runs of 20/12 and 23/12/2026). Other settings: 1024 new tokens, top-10 BM25 documents cut to 128 words (underthesea), key sentences = text in straight double
 quotes, pieces joined with "\n" and lower-cased. LLM: Qwen2.5-7B-Instruct, 4-bit NF4 (`requirements-csqe.txt`, GPU).
 Vietnamese prompts: `configs/csqe_prompts_vi.yaml`; one-shot example: `configs/csqe_example_vi.json`, built from the filled
 template with `python scripts/build_csqe_example.py`. **Both must be marked `approved: true` before any run.**

@@ -7,8 +7,8 @@
 #
 # approved: set to true ONLY after the team has reviewed the translation and chosen
 # "truy vấn" or "câu hỏi" (question 3.1). scripts/run_csqe.py refuses to call the LLM otherwise.
-approved: false
-status: "BẢN DỊCH CHƯA DUYỆT – chờ partner góp ý (docs/csqe/prompt_vi_de_duyet.md)"
+approved: true
+status: "ĐÃ DUYỆT – Nguyễn Thị Quỳnh Nhi (chủ repo), 26/12/2026; Nguyễn Trương Yến Nhi góp ý: đồng ý cả 5 khối, giữ \"truy vấn\""
 language: vi
 
 keqe:

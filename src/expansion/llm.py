@@ -5,10 +5,11 @@
 ``n`` answers for one chat (num_return_sequences = n), like the OpenAI ``n``
 parameter used by the official CSQE code.
 
-Sampling = the paper: temperature 1.0, top_p 1.0, and *no* top-k / repetition
-penalty (Qwen's own generation_config sets top_p 0.8, top_k 20, repetition_penalty
-1.05 – these are overridden explicitly so the distribution is the plain softmax at
-T = 1, as with the OpenAI API in the paper).
+Sampling parameters always come from the caller (configs/rq1.yaml, section csqe) and are
+passed explicitly, so Qwen's generation_config never applies silently. The defaults of
+``generate`` are the paper setting (temperature 1.0, top_p 1.0, no top-k, no repetition
+penalty). The project uses Qwen's recommended values instead (0.7 / 0.8 / 20 / 1.05,
+approved 26/12/2026): with the paper setting Qwen often switched to Chinese.
 
 Every back-end returns a ``Generation``; tests use a fake back-end with the same
 interface, so the whole pipeline is testable without a GPU or a model download.
@@ -66,7 +67,7 @@ class QwenHF:
         return {"model": self.model_name, "revision": self.revision, "quantization": self.quantization}
 
     def generate(self, messages: list[dict], n: int, seed: int, temperature: float = 1.0, top_p: float = 1.0,
-                 max_new_tokens: int = 1024) -> Generation:
+                 max_new_tokens: int = 1024, top_k: int = 0, repetition_penalty: float = 1.0) -> Generation:
         import torch
 
         text = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
@@ -77,8 +78,8 @@ class QwenHF:
             torch.cuda.synchronize()
         t0 = time.perf_counter()
         with torch.no_grad():
-            out = self.model.generate(**inputs, do_sample=True, temperature=temperature, top_p=top_p, top_k=0,
-                                      repetition_penalty=1.0, max_new_tokens=max_new_tokens, num_return_sequences=n,
+            out = self.model.generate(**inputs, do_sample=True, temperature=temperature, top_p=top_p, top_k=top_k,
+                                      repetition_penalty=repetition_penalty, max_new_tokens=max_new_tokens, num_return_sequences=n,
                                       pad_token_id=self.tokenizer.pad_token_id or self.tokenizer.eos_token_id)
         if torch.cuda.is_available():
             torch.cuda.synchronize()

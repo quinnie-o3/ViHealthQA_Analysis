@@ -175,9 +175,13 @@ def test_example_errors(rows, answer, needle):
 class FakeLLM:
     def __init__(self):
         self.calls = []
+        self.sampling = []
 
-    def generate(self, messages, n, seed, temperature=1.0, top_p=1.0, max_new_tokens=1024):
+    def generate(self, messages, n, seed, temperature=1.0, top_p=1.0, max_new_tokens=1024, top_k=0,
+                 repetition_penalty=1.0):
         self.calls.append((messages, n, seed))
+        self.sampling.append({"temperature": temperature, "top_p": top_p, "top_k": top_k,
+                              "repetition_penalty": repetition_penalty, "max_new_tokens": max_new_tokens})
         q = messages[-1]["content"]
         if messages[0]["content"].startswith("Bạn là một trợ lý hữu ích") or "passage" in messages[0]["content"]:
             texts = [f"Đoạn văn {seed % 97}-{i}: sốt cao cần uống thuốc hạ sốt" for i in range(n)]
@@ -195,6 +199,21 @@ IDENT = {"model": "fake", "revision": "0", "quantization": "none"}
 def make_expander(path, llm=None, seed=1, share=False, example=VI_EXAMPLE, load_llm=None):
     cfg = ExpansionConfig(share_keqe=share)
     return Expander(llm, LLMCache(path), VI, example, cfg, seed, IDENT, load_llm)
+
+
+def test_sampling_parameters_reach_the_llm(tmp_path):
+    c = yaml.safe_load((ROOT / "configs/rq1.yaml").read_text(encoding="utf-8"))["csqe"]
+    qwen = {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "repetition_penalty": 1.05, "max_new_tokens": 1024}
+    paper = {"temperature": 1.0, "top_p": 1.0, "top_k": None, "repetition_penalty": 1.0, "max_new_tokens": 1024}
+    path = tmp_path / "c.jsonl"
+    for want in (qwen, paper):  # same cache file: the other setting must never be reused
+        cfg = ExpansionConfig.from_cfg({**c, **want})
+        llm = FakeLLM()
+        ex = Expander(llm, LLMCache(path), VI, VI_EXAMPLE, cfg, 1, IDENT)
+        ex.expand("q_1", "Trẻ sốt cao?", ["a. b.", "c. d."], ["bm25_keqe", "bm25_csqe"])
+        assert llm.sampling == [{**want, "top_k": want["top_k"] or 0}] * 3
+        assert ex.calls_generated == 3 and ex.calls_cached == 0
+    assert ExpansionConfig.from_cfg(c).sampling() == qwen  # the approved project setting
 
 
 def test_expander_counts_and_cache_resume(tmp_path):
